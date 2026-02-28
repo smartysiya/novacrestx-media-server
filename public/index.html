@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedVault - Premium Adult Entertainment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <h1>RedVault</h1>
+                    <span>Premium Adult Entertainment</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#gallery" class="nav-link">Videos</a>
+                    <a href="#categories" class="nav-link">Categories</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="/admin" class="nav-link admin-link">
+                        <i class="fas fa-cog"></i> Admin
+                    </a>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Premium Adult Entertainment</h1>
+                <p class="hero-subtitle">Experience the finest collection of exclusive adult content in stunning HD quality</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="heroVideoCount">0</span>
+                        <span class="stat-label">Exclusive Videos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="heroTotalViews">0</span>
+                        <span class="stat-label">Views</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">HD</span>
+                        <span class="stat-label">Quality</span>
+                    </div>
+                </div>
+                <a href="#gallery" class="cta-button">
+                    <i class="fas fa-play"></i> Enter RedVault
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search videos...">
+                </div>
+                <div class="filter-controls">
+                    <select id="sortSelect">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="title">Title A-Z</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Exclusive Collection</h2>
+                <p>Browse our premium adult entertainment library</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="galleryLoading" class="loading">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Loading videos...</p>
+            </div>
+
+            <!-- Videos Grid -->
+            <div id="videosGrid" class="videos-grid" style="display: none;">
+                <!-- Videos will be loaded here -->
+            </div>
+
+            <!-- No Videos State -->
+            <div id="noVideos" class="no-videos" style="display: none;">
+                <i class="fas fa-video-slash"></i>
+                <h3>No Videos Found</h3>
+                <p>No videos match your search criteria</p>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" style="display: none;">
+                <button id="loadMoreBtn" class="load-more-btn">
+                    <i class="fas fa-plus"></i> Load More Videos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About RedVault</h2>
+                    <p>RedVault is the premier destination for exclusive adult entertainment, featuring the highest quality content from top performers worldwide. Our platform offers a sophisticated, secure, and discreet viewing experience with advanced privacy features.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-hd-video"></i>
+                            <h3>4K Ultra HD</h3>
+                            <p>Crystal clear ultra-high definition streaming with premium quality</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Responsive Design</h3>
+                            <p>Optimized for desktop, tablet, and mobile devices</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-search"></i>
+                            <h3>Smart Discovery</h3>
+                            <p>Intelligent content recommendations and advanced filtering</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Secure & Private</h3>
+                            <p>Anonymous browsing with advanced privacy protection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>RedVault</span>
+                    </div>
+                    <p>Premium adult entertainment platform for discerning viewers</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#gallery">Videos</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="/admin">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>4K Ultra HD Streaming</li>
+                        <li>Responsive Design</li>
+                        <li>Smart Discovery</li>
+                        <li>Admin Management</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Technical</h3>
+                    <ul>
+                        <li>Node.js Backend</li>
+                        <li>JSON Database</li>
+                        <li>File Storage</li>
+                        <li>RESTful API</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RedVault Premium Entertainment. For adults 18+ only. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="video-modal" style="display: none;">
+        <div class="video-modal-overlay"></div>
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h3 id="modalVideoTitle">Video Title</h3>
+                <button class="video-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-modal-body">
+                <video id="modalVideo" controls preload="metadata">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-modal-info">
+                    <div class="video-modal-meta">
+                        <span id="modalVideoDate"></span>
+                        <span id="modalVideoViews"></span>
+                        <span id="modalVideoSize"></span>
+                    </div>
+                    <div id="modalVideoDescription" class="video-modal-description"></div>
+                    <div id="modalVideoTags" class="video-modal-tags"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Age Verification Modal -->
+    <div id="ageVerificationModal" class="age-verification-modal">
+        <div class="age-verification-overlay"></div>
+        <div class="age-verification-content">
+            <div class="age-verification-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Age Verification Required</h2>
+            </div>
+            <div class="age-verification-body">
+                <p>This website contains adult content intended for viewers 18 years of age or older.</p>
+                <p>By clicking "I am 18 or older", you confirm that you are at least 18 years old and agree to view adult content.</p>
+                <div class="age-verification-buttons">
+                    <button id="ageVerifyYes" class="age-verify-btn yes">
+                        <i class="fas fa-check"></i> I am 18 or older
+                    </button>
+                    <button id="ageVerifyNo" class="age-verify-btn no">
+                        <i class="fas fa-times"></i> I am under 18
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

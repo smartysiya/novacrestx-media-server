@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - NovaCrestX Video Platform</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-video"></i>
+                    <h1>NovaCrestX Admin</h1>
+                    <p>Video Platform Administration</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div id="loginError" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="dashboard" style="display: none;">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-video"></i> NovaCrestX Admin</h1>
+                </div>
+                <div class="header-right">
+                    <span id="welcomeUser" class="welcome-text"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="dashboard-nav">
+                <button class="nav-btn active" data-tab="upload">
+                    <i class="fas fa-upload"></i> Upload Video
+                </button>
+                <button class="nav-btn" data-tab="manage">
+                    <i class="fas fa-list"></i> Manage Videos
+                </button>
+                <button class="nav-btn" data-tab="stats">
+                    <i class="fas fa-chart-bar"></i> Statistics
+                </button>
+                <button class="nav-btn" data-tab="system">
+                    <i class="fas fa-cog"></i> System
+                </button>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Upload Tab -->
+                <div id="uploadTab" class="tab-content active">
+                    <div class="content-header">
+                        <h2><i class="fas fa-upload"></i> Upload New Video</h2>
+                        <p>Upload videos to your platform (Max: 500MB per file)</p>
+                    </div>
+                    
+                    <div class="upload-container">
+                        <form id="uploadForm" class="upload-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="videoTitle">Video Title *</label>
+                                    <input type="text" id="videoTitle" name="title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="videoTags">Tags (comma-separated)</label>
+                                    <input type="text" id="videoTags" name="tags" placeholder="education, tutorial, demo">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="videoDescription">Description</label>
+                                <textarea id="videoDescription" name="description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="videoFile">Select Video File *</label>
+                                <div class="file-input-container">
+                                    <input type="file" id="videoFile" name="video" accept="video/*" required>
+                                    <div class="file-input-display">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Choose video file or drag & drop</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="upload-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-upload"></i> Upload Video
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Clear Form
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="uploadProgress" class="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="progress-text">Uploading... 0%</div>
+                        </div>
+                        
+                        <div id="uploadResult" class="upload-result" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Manage Videos Tab -->
+                <div id="manageTab" class="tab-content">
+                    <div class="content-header">
+                        <h2><i class="fas fa-list"></i> Manage Videos</h2>
+                        <div class="header-actions">
+                            <button id="refreshVideos" class="btn btn-secondary">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="videos-container">
+                        <div id="videosLoading" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading videos...
+                        </div>
+                        <div id="videosList" class="videos-list"></div>
+                    </div>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div id="statsTab" class="tab-content">
+                    <div class="content-header">
+                        <h2><i class="fas fa-chart-bar"></i> Platform Statistics</h2>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="totalVideos">0</h3>
+                                    <p>Total Videos</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="totalSize">0 MB</h3>
+                                    <p>Storage Used</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="totalViews">0</h3>
+                                    <p>Total Views</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="avgSize">0 MB</h3>
+                                    <p>Average Size</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-details">
+                            <div class="stats-section">
+                                <h3>Recent Uploads</h3>
+                                <div id="recentUploads" class="recent-list"></div>
+                            </div>
+                            
+                            <div class="stats-section">
+                                <h3>Popular Videos</h3>
+                                <div id="popularVideos" class="popular-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Tab -->
+                <div id="systemTab" class="tab-content">
+                    <div class="content-header">
+                        <h2><i class="fas fa-cog"></i> System Management</h2>
+                    </div>
+                    
+                    <div class="system-container">
+                        <div class="system-section">
+                            <h3>System Information</h3>
+                            <div id="systemInfo" class="system-info"></div>
+                        </div>
+                        
+                        <div class="system-section">
+                            <h3>Maintenance</h3>
+                            <div class="maintenance-actions">
+                                <button id="cleanupBtn" class="btn btn-warning">
+                                    <i class="fas fa-broom"></i> Cleanup Orphaned Files
+                                </button>
+                                <button id="backupBtn" class="btn btn-info">
+                                    <i class="fas fa-download"></i> Download Backup
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="system-section">
+                            <h3>Activity Log</h3>
+                            <div id="activityLog" class="activity-log"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for video editing -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Video</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="editForm" class="modal-form">
+                <input type="hidden" id="editVideoId">
+                <div class="form-group">
+                    <label for="editTitle">Title</label>
+                    <input type="text" id="editTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDescription">Description</label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editTags">Tags</label>
+                    <input type="text" id="editTags">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
